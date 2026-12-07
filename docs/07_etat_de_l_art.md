@@ -57,8 +57,9 @@
 ### 4.3 Comparatif des outils
 | Besoin | Options comparées | Critères | Retenu |
 |---|---|---|---|
-| Orchestration | Airflow / Prefect / Dagster | Courbe d'apprentissage, poids, interface | [ ] |
-| Base vectorielle | pgvector / Qdrant / Chroma | Intégration, performance, simplicité | [ ] |
+| Orchestration | Airflow / Prefect / Dagster | Courbe d'apprentissage, poids, interface | **Prefect** : flows en Python pur (décorateurs), un seul conteneur serveur, nouvelles tentatives et planification intégrées. Airflow est la référence en entreprise mais lourd à installer (scheduler, webserver, base, DAG en fichiers) pour 6 flows ; Dagster est très bon pour le lignage des données mais plus long à prendre en main (*assets*, ressources) |
+| Stockage | PostgreSQL / DuckDB + Parquet | SQL, accès concurrent, BI, vecteurs | **PostgreSQL** pour la BI, l'interface et le RAG (accès simultanés, utilisateurs, pgvector) ; **Parquet** en complément pour l'analyse hors base. DuckDB, excellent en analyse locale, gère mal plusieurs clients simultanés et n'a pas de connecteur Power BI natif |
+| Base vectorielle | pgvector / Qdrant / Chroma | Intégration, performance, simplicité | **pgvector** : même base que les données, requêtes SQL mêlant filtres et vecteurs, aucune brique de plus. Qdrant est plus performant à grande échelle (millions de vecteurs), inutile pour quelques milliers de segments ; Chroma est simple mais ajoute un second stockage à sauvegarder |
 | LLM | Mistral / GPT / Llama via Ollama | Qualité en français, coût, confidentialité | [ ] |
 | BI | Power BI / Superset / Metabase | Interactivité, licence, intégration | [ ] |
 
