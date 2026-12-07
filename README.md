@@ -1,0 +1,57 @@
+# Prévision de la qualité des eaux de baignade
+
+> Projet d'étude M2 BDAI 2026-2027 – Sup de Vinci – Tutrice : Zineb LAMRI
+
+Solution Data & IA qui estime chaque jour le risque de contamination bactérienne des sites de baignade, à partir de la pluie, du débit des cours d'eau et de l'historique des contrôles sanitaires. Elle outille la décision de fermeture préventive grâce à un assistant réglementaire (RAG) et à un tableau de bord de pilotage.
+
+## Composantes
+
+| Axe | Contenu |
+|---|---|
+| Data Engineering | Ingestion des prélèvements (ministère de la Santé), de la météo (Météo-France), de l'hydrométrie (Hub'Eau), scraping, corpus PDF ; architecture en couches Bronze / Silver / Gold ; orchestration |
+| Machine Learning | Classification « prélèvement non conforme » à partir des conditions des 72 h précédentes |
+| RAG | Assistant documentaire sur la réglementation et les profils de baignade, avec citation des sources |
+| BI | KPI de conformité, fermetures, performance du modèle |
+
+## Documentation
+
+| # | Livrable | Fichier |
+|---|---|---|
+| 0 | Note de cadrage (choix du sujet) | [docs/00_note_de_cadrage.md](docs/00_note_de_cadrage.md) |
+| 1 | Document de pilotage et de gestion de projet | [docs/01_pilotage_gestion_projet.md](docs/01_pilotage_gestion_projet.md) |
+| 2 | Matrice des risques | [docs/02_matrice_des_risques.md](docs/02_matrice_des_risques.md) |
+| 3 | Spécifications fonctionnelles et techniques | [docs/03_specifications.md](docs/03_specifications.md) |
+| 4 | Modèle de données | [docs/04_modele_de_donnees.md](docs/04_modele_de_donnees.md) |
+| 5 | Roadmap IA | [docs/05_roadmap_ia.md](docs/05_roadmap_ia.md) |
+| 6 | Architecture de la solution | [docs/06_architecture.md](docs/06_architecture.md) |
+| 7 | Rapport d'étude et d'état de l'art | [docs/07_etat_de_l_art.md](docs/07_etat_de_l_art.md) |
+| 8 | Dossier technique | [docs/08_dossier_technique.md](docs/08_dossier_technique.md) |
+| 9 | Rapport de tests et d'évaluation | [docs/09_rapport_tests_evaluation.md](docs/09_rapport_tests_evaluation.md) |
+| 10 | Rapport final et soutenance | [docs/10_rapport_final.md](docs/10_rapport_final.md) |
+
+> Chaque livrable fait **2 à 4 pages maximum**. Les commentaires `<!-- ... -->` donnent les consignes de rédaction et sont à supprimer une fois la section remplie. Les mentions `[À compléter]` signalent les champs à renseigner.
+
+## Équipe
+
+| Membre | Rôle principal |
+|---|---|
+| [Nom 1] | [Chef de projet / Scrum Master] |
+| [Nom 2] | [Data Engineer] |
+| [Nom 3] | [Data Scientist – ML] |
+| [Nom 4] | [IA générative – RAG / BI] |
+
+## Structure du dépôt (cible)
+
+```
+.
+├── docs/            # Livrables documentaires
+├── data/            # Données locales (non versionnées)
+├── pipelines/       # Ingestion, transformation, orchestration
+├── ml/              # Notebooks et code du modèle
+├── rag/             # Indexation et assistant documentaire
+├── bi/              # Requêtes, modèle analytique, tableau de bord
+├── app/             # Interface de démonstration
+├── tests/
+├── docker-compose.yml
+└── .env.example
+```
