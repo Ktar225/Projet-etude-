@@ -44,15 +44,15 @@ L'équipe compte **3 membres**. Chacun porte **un bloc technique principal**, **
 
 | Membre | Rôle | Bloc technique | Responsabilité transverse | Livrables pilotés | Suppléant |
 |---|---|---|---|---|---|
-| **A** – [Nom] | Data Engineer & architecte | Axe 1 : ingestion des 4 sources tabulaires et web, Bronze/Silver/Gold, contrôle qualité, orchestration | Infra (Docker Compose), Git, CI | 04 Modèle de données · 06 Architecture · 08 Dossier technique | B |
-| **B** – [Nom] | Data Scientist & BI | Axe 2 : modèle ML (EDA, variables, entraînement, SHAP, MLflow) + Axe 4 : modèle en étoile, KPI, tableau de bord | Données Gold « prêtes à l'emploi » (avec A) | 05 Roadmap IA · 09 Tests et évaluation | C |
-| **C** – [Nom] | IA générative & chef de projet | Axe 3 : RAG (corpus, indexation, génération, évaluation RAGAS) + interface Streamlit intégrée | Scrum Master : backlog, sprints, suivi, risques | 01 Pilotage · 02 Risques · 03 Spécifications · 10 Rapport final | A |
+| **A** – Ariel | Data Engineer & architecte | Axe 1 : ingestion des 4 sources tabulaires et web, Bronze/Silver/Gold, contrôle qualité, orchestration | Infra (Docker Compose), Git, CI | 04 Modèle de données · 06 Architecture · 08 Dossier technique | Mathis |
+| **B** – Mathis | Data Scientist & BI | Axe 2 : modèle ML (EDA, variables, entraînement, SHAP, MLflow) + Axe 4 : modèle en étoile, KPI, tableau de bord | Données Gold « prêtes à l'emploi » (avec Ariel) | 05 Roadmap IA · 09 Tests et évaluation | Fabrice |
+| **C** – Fabrice | IA générative & chef de projet | Axe 3 : RAG (corpus, indexation, génération, évaluation RAGAS) + interface Streamlit intégrée | Scrum Master : backlog, sprints, suivi, risques | 01 Pilotage · 02 Risques · 03 Spécifications · 10 Rapport final | Ariel |
 
 **Livrables partagés :** le 07 (état de l'art) et le 09 (tests) sont rédigés à trois, chacun sur sa partie ; le pilote assemble et harmonise.
 
 ### Estimation de la charge (jours-homme, indicatif)
 
-| Tâche | A | B | C |
+| Tâche | Ariel (A) | Mathis (B) | Fabrice (C) |
 |---|---|---|---|
 | Ingestion S1-S4 (CSV, API, scraping) | 7 | | |
 | Bronze → Silver → Gold, contrôle qualité | 6 | | |
@@ -71,7 +71,7 @@ L'équipe compte **3 membres**. Chacun porte **un bloc technique principal**, **
 ### Matrice RACI
 *R = Réalise · A = Approuve · C = Consulté · I = Informé*
 
-| Activité | A | B | C |
+| Activité | Ariel (A) | Mathis (B) | Fabrice (C) |
 |---|---|---|---|
 | Cadrage et spécifications (03) | C | C | A/R |
 | Pipelines de données | A/R | C | I |
@@ -86,9 +86,9 @@ L'équipe compte **3 membres**. Chacun porte **un bloc technique principal**, **
 | Rapport final et soutenance (10) | R | R | A/R |
 
 ### Règles de fonctionnement
-- **Binômes de relecture :** A ↔ B (données → ML), B ↔ C (prédictions → interface), C ↔ A (corpus → pipelines). Chaque pull request est relue par le binôme.
-- **Points de contact critiques :** schéma de la couche Gold figé par A et B en fin de conception ; format des prédictions figé par B et C avant l'intégration.
-- **Démarrage en parallèle :** B travaille d'abord sur un extrait CSV téléchargé à la main et C sur une dizaine de PDF, sans attendre les pipelines de A.
+- **Binômes de relecture :** Ariel ↔ Mathis (données → ML), Mathis ↔ Fabrice (prédictions → interface), Fabrice ↔ Ariel (corpus → pipelines). Chaque pull request est relue par le binôme.
+- **Points de contact critiques :** schéma de la couche Gold figé par Ariel et Mathis en fin de conception ; format des prédictions figé par Mathis et Fabrice avant l'intégration.
+- **Démarrage en parallèle :** Mathis travaille d'abord sur un extrait CSV téléchargé à la main et Fabrice sur une dizaine de PDF, sans attendre les pipelines d'Ariel.
 
 ## 5. Méthodologie
 

@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 0.1 | 07/12/2026 | [Équipe] | Brouillon à valider |
 
-**Équipe :** [Nom 1] · [Nom 2] · [Nom 3] · [Nom 4]
+**Équipe :** Ariel (Data Engineering) · Mathis (ML & BI) · Fabrice (RAG & gestion de projet)
 **Nom de travail du projet :** *[à définir – ex. « BaignadeSûre »]*
 
 ---
@@ -134,9 +134,9 @@ Sur 2020-2025, on peut attendre **~200 000 prélèvements et ~4 000 cas positifs
 | # | Action | Responsable | Échéance |
 |---|---|---|---|
 | A1 | ~~Vérifier le CSV « résultats d'analyses 2025 »~~ → ✅ **fait le 07/12/2026**, données par prélèvement confirmées (§3 bis) | – | ✅ |
-| A2 | Scraping de baignades.sante.gouv.fr : n'est plus un plan de secours, il sert à **enrichir** les données (profils de baignade, fiches des sites) – vérifier les conditions d'utilisation | [Nom] | [Date] |
-| A2 bis | Confirmer les seuils de non-conformité par prélèvement dans les textes officiels (règle RM1) | [Nom] | [Date] |
-| A3 | Créer les comptes nécessaires (Météo-France API, clé LLM) et les stocker dans un `.env` non versionné | [Nom] | [Date] |
+| A2 | Scraping de baignades.sante.gouv.fr : n'est plus un plan de secours, il sert à **enrichir** les données (profils de baignade, fiches des sites) – vérifier les conditions d'utilisation | Ariel | [Date] |
+| A2 bis | Confirmer les seuils de non-conformité par prélèvement dans les textes officiels (règle RM1) | Mathis | [Date] |
+| A3 | Créer les comptes nécessaires (Météo-France API, clé LLM) et les stocker dans un `.env` non versionné | Ariel | [Date] |
 | A4 | Choisir la région de démonstration | Équipe | [Date] |
 | A5 | Valider le sujet avec la tutrice | Équipe | [Date] |
 
