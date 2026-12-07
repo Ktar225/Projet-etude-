@@ -15,7 +15,7 @@ from datetime import date, timedelta
 
 from prefect import flow, task
 
-from pipelines.config import Config, get_config
+from pipelines.config import Config, get_config, normaliser_departement
 from pipelines.ingestion import hubeau, meteo, sante, scraping
 from pipelines.quality import checks
 from pipelines.storage import derniers_fichiers_bronze, ecrire_table, lire_table
@@ -92,8 +92,8 @@ def transform():
         fichiers(cfg, "hydro", "stations_*.json"), fichiers(cfg, "hydro", "debits_*.json")
     )
     if cfg.departements:
-        deps = {d.zfill(2) for d in cfg.departements}
-        sites_demo = sites[sites["departement"].astype(str).str.zfill(2).isin(deps)]
+        deps = set(cfg.departements)
+        sites_demo = sites[sites["departement"].map(normaliser_departement).isin(deps)]
     else:
         sites_demo = sites
 

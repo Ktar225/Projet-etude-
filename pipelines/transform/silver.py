@@ -19,6 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from pipelines.config import normaliser_departement
+
 log = logging.getLogger(__name__)
 
 FACTEUR_LD = 0.5  # T1 : valeur retenue = FACTEUR_LD × limite de détection
@@ -147,6 +149,7 @@ def silver_prelevements(fichiers: list[Path]) -> pd.DataFrame:
             df[col] = ""
 
     df["site_id"] = normaliser_site_id(df["site_id"])
+    df["departement"] = df["departement"].map(normaliser_departement)
     df["date_prelevement"] = pd.to_datetime(
         df["date_prelevement"], format="%d/%m/%Y", errors="coerce"
     )
@@ -205,13 +208,29 @@ def silver_sites(fichiers_sites: list[Path], fichiers_caract: list[Path]) -> pd.
     sites = sites.drop(columns=[c for c in garder[1:] if c in sites]).merge(
         caract[garder], on="site_id", how="left"
     )
+    for col in (
+        "nom_site",
+        "code_insee",
+        "commune",
+        "type_eau",
+        "longitude",
+        "latitude",
+        "classement",
+        "url_profil",
+    ):
+        if col not in sites:
+            sites[col] = ""
     for col in ("longitude", "latitude"):
         sites[col] = sites[col].map(lambda v: en_nombre(v)[0])
     sites["classement"] = pd.to_numeric(sites.get("classement"), errors="coerce").astype("Int64")
     sites["type_eau"] = sites["type_eau"].map(lambda v: TYPES_EAU.get(normaliser(v), v))
     sites["code_insee"] = sites["code_insee"].astype(str).str.zfill(5)
-    if "departement" not in sites or sites["departement"].eq("").all():
-        sites["departement"] = sites["code_insee"].map(departement_depuis_insee)
+    # Le code INSEE est la source la plus fiable ; la colonne « département » sert de repli
+    depuis_insee = sites["code_insee"].map(departement_depuis_insee)
+    if "departement" in sites:
+        repli = sites["departement"].map(normaliser_departement)
+        depuis_insee = depuis_insee.where(depuis_insee != "", repli)
+    sites["departement"] = depuis_insee
     sites["url_profil"] = sites.get("url_profil", pd.Series(dtype=str)).replace("", pd.NA)
     colonnes = [
         "site_id", "nom_site", "code_insee", "commune", "departement", "type_eau",
@@ -255,7 +274,9 @@ def appliquer_correspondance(prel: pd.DataFrame, table: dict[str, str]) -> pd.Da
 
 
 def departement_depuis_insee(code: str) -> str:
-    code = str(code)
+    code = str(code).strip().upper()
+    if not re.fullmatch(r"[0-9][0-9AB][0-9]{3}", code) or code == "00000":
+        return ""
     return code[:3] if code.startswith("97") else code[:2]
 
 

@@ -95,3 +95,28 @@ def test_correspondance_codes(tmp_path):
     )
     res = silver.appliquer_correspondance(prel, table)
     assert res["site_id"].tolist() == ["FRNEW"]
+
+
+@pytest.mark.parametrize(
+    "brut,attendu", [("029", "29"), ("29", "29"), ("29.0", "29"), ("02A", "2A"), ("971", "971")]
+)
+def test_normaliser_departement(brut, attendu):
+    from pipelines.config import normaliser_departement
+
+    assert normaliser_departement(brut) == attendu
+
+
+def test_departement_sur_3_caracteres(tmp_path):
+    (tmp_path / "sites_2025.csv").write_bytes(
+        (
+            "Département;Code unique d'identification du site de baignade;Nom du site de baignade;"
+            "Code INSEE de la commune;Type d'eau\n"
+            "029;FR1;A;29019;Lac\n"
+            "02A;FR2;B;2A004;Lac\n"
+            "029;FR3;C;;Lac\n"
+        ).encode("latin-1")
+    )
+    sites = silver.silver_sites([tmp_path / "sites_2025.csv"], [])
+    assert sites.set_index("site_id")["departement"].to_dict() == {
+        "FR1": "29", "FR2": "2A", "FR3": "29"
+    }  # fmt: skip

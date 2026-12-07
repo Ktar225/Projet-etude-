@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -12,6 +13,17 @@ try:  # python-dotenv est facultatif (absent dans certains tests)
     load_dotenv()
 except ImportError:  # pragma: no cover
     pass
+
+
+def normaliser_departement(valeur) -> str:
+    """« 029 », « 29 », « 29.0 » → « 29 » ; « 02A » → « 2A » ; « 971 » → « 971 »."""
+    v = str(valeur).strip().upper()
+    if v.endswith(".0"):
+        v = v[:-2]
+    if v.isdigit():
+        return str(int(v)).zfill(2)
+    m = re.fullmatch(r"0?(2[AB])", v)
+    return m.group(1) if m else v
 
 
 def _liste(nom: str, defaut: str = "") -> list[str]:
@@ -30,7 +42,9 @@ SEUILS_RM1: dict[str, dict[str, float]] = {
 class Config:
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("DATA_DIR", "data")))
     postgres_url: str = field(default_factory=lambda: os.getenv("POSTGRES_URL", ""))
-    departements: list[str] = field(default_factory=lambda: _liste("DEPARTEMENTS"))
+    departements: list[str] = field(
+        default_factory=lambda: [normaliser_departement(d) for d in _liste("DEPARTEMENTS")]
+    )
     saisons: list[int] = field(
         default_factory=lambda: [int(s) for s in _liste("SAISONS", "2020,2021,2022,2023,2024,2025")]
     )

@@ -22,7 +22,7 @@ import httpx
 import pandas as pd
 from bs4 import BeautifulSoup
 
-from pipelines.config import Config
+from pipelines.config import Config, normaliser_departement
 from pipelines.ingestion.common import client, get
 from pipelines.storage import ecrire_bronze
 
@@ -63,8 +63,8 @@ def ingerer(
     """`sites` : table silver.site_baignade (colonnes site_id, departement, url_profil)."""
     cibles = sites.dropna(subset=["url_profil"])
     if cfg.departements:
-        deps = {d.zfill(2) for d in cfg.departements}
-        cibles = cibles[cibles["departement"].astype(str).str.zfill(2).isin(deps)]
+        deps = set(cfg.departements)
+        cibles = cibles[cibles["departement"].map(normaliser_departement).isin(deps)]
     ecrits: list[str] = []
     with client(cfg, transport=transport) as cli:
         robots = Robots(cli, cfg.user_agent)

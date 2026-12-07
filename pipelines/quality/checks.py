@@ -63,9 +63,9 @@ def controler_silver(prel: pd.DataFrame, sites: pd.DataFrame, meteo=None, hydro=
         doublons(sites, "site_baignade", ["site_id"]),
         hors_plage(prel, "prelevement", "e_coli", mini=0),
         hors_plage(prel, "prelevement", "enterocoques", mini=0),
-        # Coordonnées en France (métropole et outre-mer : bornes larges)
-        hors_plage(sites, "site_baignade", "latitude", mini=-22, maxi=52),
-        hors_plage(sites, "site_baignade", "longitude", mini=-62, maxi=56),
+        # Coordonnées plausibles (métropole et outre-mer, Pacifique compris)
+        hors_plage(sites, "site_baignade", "latitude", mini=-50, maxi=52),
+        hors_plage(sites, "site_baignade", "longitude", mini=-180, maxi=180),
         *taux_manquants(sites, "site_baignade", ["type_eau", "latitude", "longitude"]),
     ]
     sans_site = float((~prel["site_id"].isin(sites["site_id"])).mean())
@@ -87,8 +87,15 @@ def controler_silver(prel: pd.DataFrame, sites: pd.DataFrame, meteo=None, hydro=
 
 
 def controler_gold(rattachement: pd.DataFrame, ml: pd.DataFrame):
+    vide = Resultat(
+        "table_non_vide", "features_prelevement", len(ml), 1, len(ml) > 0, bloquant=True
+    )
+    if ml.empty or rattachement.empty:
+        # Typiquement : aucun site ne correspond à DEPARTEMENTS
+        return [vide]
     sans_meteo = float(rattachement["station_id"].isna().mean())
     return [
+        vide,
         Resultat("sites_sans_station_meteo", "site_station", sans_meteo, 0.05, sans_meteo <= 0.05),
         doublons(ml, "features_prelevement", ["prelevement_id"]),
         *taux_manquants(ml, "features_prelevement", ["pluie_72h"], seuil=0.10),
