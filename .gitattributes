@@ -1,0 +1,5 @@
+# Les scripts montés dans les conteneurs Linux doivent garder des fins de ligne LF,
+# même si le dépôt est cloné sous Windows (sinon : « \r: command not found »).
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf

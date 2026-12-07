@@ -57,6 +57,24 @@ pytest                           # tests (sans réseau)
 python -m pipelines.flows backfill   # remplit Bronze, Silver et Gold
 ```
 
+### Sous Windows
+
+Installer [Docker Desktop](https://www.docker.com/products/docker-desktop/) (moteur WSL 2), [Git for Windows](https://git-scm.com/download/win) et Python **3.12 ou 3.13** depuis [python.org](https://www.python.org/downloads/windows/) (cocher « Add python.exe to PATH » ; éviter 3.14, trop récent pour certaines dépendances). Puis, dans PowerShell :
+
+```powershell
+git clone https://github.com/Ktar225/Projet-etude-.git; cd Projet-etude-
+copy .env.example .env           # puis : notepad .env (mots de passe, DEPARTEMENTS)
+docker compose up -d db prefect-server mlflow
+
+py -3.13 -m venv .venv
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned   # une seule fois, si l'activation est refusée
+.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+pytest
+$env:PREFECT_API_URL = "http://localhost:4200/api"
+python -m pipelines.flows backfill
+```
+
 Détails : [docs/08_dossier_technique.md](docs/08_dossier_technique.md).
 
 ## Structure du dépôt
