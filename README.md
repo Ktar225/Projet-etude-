@@ -33,12 +33,13 @@ Solution Data & IA qui estime chaque jour le risque de contamination bactérienn
 
 ## Équipe
 
-| Membre | Rôle principal |
-|---|---|
-| [Nom 1] | [Chef de projet / Scrum Master] |
-| [Nom 2] | [Data Engineer] |
-| [Nom 3] | [Data Scientist – ML] |
-| [Nom 4] | [IA générative – RAG / BI] |
+| Membre | Rôle principal | Livrables pilotés |
+|---|---|---|
+| [Nom A] | Data Engineer & architecte (Axe 1, infra) | 04 · 06 · 08 |
+| [Nom B] | Data Scientist & BI (Axes 2 et 4) | 05 · 09 |
+| [Nom C] | IA générative & chef de projet (Axe 3, interface) | 01 · 02 · 03 · 10 |
+
+Détail de la répartition : [docs/01_pilotage_gestion_projet.md](docs/01_pilotage_gestion_projet.md#4-organisation-de-léquipe).
 
 ## Structure du dépôt (cible)
 

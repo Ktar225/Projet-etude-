@@ -40,24 +40,55 @@
 
 ## 4. Organisation de l'équipe
 
-| Membre | Rôle | Responsabilités principales | Suppléant |
-|---|---|---|---|
-| [Nom 1] | Chef de projet / Scrum Master | Planning, suivi, livrables 01-02-10 | [Nom] |
-| [Nom 2] | Data Engineer | Pipelines, stockage, livrables 04-06 | [Nom] |
-| [Nom 3] | Data Scientist | Modèle ML, livrables 05-09 | [Nom] |
-| [Nom 4] | IA générative / BI | RAG, tableau de bord, livrable 07 | [Nom] |
+L'équipe compte **3 membres**. Chacun porte **un bloc technique principal**, **une responsabilité transverse** et **ses livrables documentaires**. La charge visée est d'environ **⅓ chacun** (~23 jours-homme, à ajuster).
 
-### Matrice RACI (extrait)
+| Membre | Rôle | Bloc technique | Responsabilité transverse | Livrables pilotés | Suppléant |
+|---|---|---|---|---|---|
+| **A** – [Nom] | Data Engineer & architecte | Axe 1 : ingestion des 4 sources tabulaires et web, Bronze/Silver/Gold, contrôle qualité, orchestration | Infra (Docker Compose), Git, CI | 04 Modèle de données · 06 Architecture · 08 Dossier technique | B |
+| **B** – [Nom] | Data Scientist & BI | Axe 2 : modèle ML (EDA, variables, entraînement, SHAP, MLflow) + Axe 4 : modèle en étoile, KPI, tableau de bord | Données Gold « prêtes à l'emploi » (avec A) | 05 Roadmap IA · 09 Tests et évaluation | C |
+| **C** – [Nom] | IA générative & chef de projet | Axe 3 : RAG (corpus, indexation, génération, évaluation RAGAS) + interface Streamlit intégrée | Scrum Master : backlog, sprints, suivi, risques | 01 Pilotage · 02 Risques · 03 Spécifications · 10 Rapport final | A |
+
+**Livrables partagés :** le 07 (état de l'art) et le 09 (tests) sont rédigés à trois, chacun sur sa partie ; le pilote assemble et harmonise.
+
+### Estimation de la charge (jours-homme, indicatif)
+
+| Tâche | A | B | C |
+|---|---|---|---|
+| Ingestion S1-S4 (CSV, API, scraping) | 7 | | |
+| Bronze → Silver → Gold, contrôle qualité | 6 | | |
+| Orchestration Prefect, Docker, CI | 4 | | |
+| Rattachement site ↔ stations, variables (pluie 72 h, débit) | 1 | 4 | |
+| Modèle ML (référence, comparaison, déséquilibre, SHAP, MLflow) | | 8 | |
+| BI (modèle en étoile, KPI, tableau de bord) | | 6 | |
+| RAG (corpus PDF, extraction, index, prompt, citations) | | | 7 |
+| Évaluation RAG (jeu de questions, RAGAS) | | | 3 |
+| Interface Streamlit intégrée | | | 4 |
+| Gestion de projet (rituels, suivi, risques) | | | 3 |
+| Livrables pilotés | 4 | 3 | 5 |
+| Parts du 07 et du 09 | 1 | 2 | 1 |
+| **Total** | **23** | **23** | **23** |
+
+### Matrice RACI
 *R = Réalise · A = Approuve · C = Consulté · I = Informé*
 
-| Activité | [Nom 1] | [Nom 2] | [Nom 3] | [Nom 4] |
-|---|---|---|---|---|
-| Cadrage et spécifications | A/R | C | C | C |
-| Pipelines de données | I | A/R | C | C |
-| Modèle ML | I | C | A/R | I |
-| Système RAG | I | C | I | A/R |
-| Tableau de bord BI | C | C | C | A/R |
-| Rapport final et soutenance | A/R | R | R | R |
+| Activité | A | B | C |
+|---|---|---|---|
+| Cadrage et spécifications (03) | C | C | A/R |
+| Pipelines de données | A/R | C | I |
+| Variables ML (features) | R | A/R | I |
+| Modèle ML | C | A/R | I |
+| Système RAG | C (ingestion du corpus) | I | A/R |
+| Tableau de bord BI | C | A/R | C |
+| Interface intégrée | C | C | A/R |
+| Architecture (06) | A/R | C | C |
+| État de l'art (07) | R | R | A/R |
+| Tests (09) | R | A/R | R |
+| Rapport final et soutenance (10) | R | R | A/R |
+
+### Règles de fonctionnement
+- **Binômes de relecture :** A ↔ B (données → ML), B ↔ C (prédictions → interface), C ↔ A (corpus → pipelines). Chaque pull request est relue par le binôme.
+- **Points de contact critiques :** schéma de la couche Gold figé par A et B en fin de conception ; format des prédictions figé par B et C avant l'intégration.
+- **Démarrage en parallèle :** B travaille d'abord sur un extrait CSV téléchargé à la main et C sur une dizaine de PDF, sans attendre les pipelines de A.
 
 ## 5. Méthodologie
 
