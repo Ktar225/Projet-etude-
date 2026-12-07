@@ -134,7 +134,7 @@ Sur 2020-2025, on peut attendre **~200 000 prélèvements et ~4 000 cas positifs
 | # | Action | Responsable | Échéance |
 |---|---|---|---|
 | A1 | ~~Vérifier le CSV « résultats d'analyses 2025 »~~ → ✅ **fait le 07/12/2026**, données par prélèvement confirmées (§3 bis) | – | ✅ |
-| A2 | Scraping de baignades.sante.gouv.fr : n'est plus un plan de secours, il sert à **enrichir** les données (profils de baignade, fiches des sites) – vérifier les conditions d'utilisation | Ariel | [Date] |
+| A2 | Scraping de baignades.sante.gouv.fr : sert à **enrichir** les données (profils de baignade). 🟡 **En cours (07/12/2026)** : aucune licence ouverte ni condition propre au site trouvée (les CGU de sante.fr, site voisin, interdisent l'extraction systématique d'une partie substantielle). Périmètre retenu par prudence : seulement les liens « profil » fournis par S1 (données ouvertes), région de démo, `robots.txt` respecté, 1 requête / 2 s, pas de republication. Reste à faire : lire le `robots.txt` et les mentions légales du site, tester 3 fiches | Ariel | S2 |
 | A2 bis | Confirmer les seuils de non-conformité par prélèvement dans les textes officiels (règle RM1) | Mathis | [Date] |
 | A3 | Créer les comptes nécessaires (Météo-France API, clé LLM) et les stocker dans un `.env` non versionné | Ariel | [Date] |
 | A4 | Choisir la région de démonstration | Équipe | [Date] |

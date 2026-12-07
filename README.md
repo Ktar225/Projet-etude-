@@ -43,7 +43,23 @@ Détail de la répartition : [docs/01_pilotage_gestion_projet.md](docs/01_pilota
 
 👉 **Qui fait quoi, étape par étape : [docs/feuille_de_route_equipe.md](docs/feuille_de_route_equipe.md)**
 
-## Structure du dépôt (cible)
+## Démarrage rapide
+
+```bash
+git clone https://github.com/Ktar225/Projet-etude-.git && cd Projet-etude-
+cp .env.example .env            # renseigner les mots de passe et DEPARTEMENTS
+docker compose up -d db prefect-server mlflow
+# Postgres : localhost:5432 · Prefect : http://localhost:4200 · MLflow : http://localhost:5000
+
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt && pre-commit install
+pytest                           # tests (sans réseau)
+python -m pipelines.flows backfill   # remplit Bronze, Silver et Gold
+```
+
+Détails : [docs/08_dossier_technique.md](docs/08_dossier_technique.md).
+
+## Structure du dépôt
 
 ```
 .

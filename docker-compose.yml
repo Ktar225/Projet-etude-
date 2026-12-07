@@ -1,0 +1,64 @@
+# Lancement : cp .env.example .env  puis  docker compose up -d
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-baignade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-baignade}
+      POSTGRES_DB: ${POSTGRES_DB:-baignade}
+      BI_READER_PASSWORD: ${BI_READER_PASSWORD:-bi_reader}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-baignade} -d ${POSTGRES_DB:-baignade}"]
+      interval: 10s
+      retries: 5
+
+  prefect-server:
+    image: prefecthq/prefect:3-python3.11
+    restart: unless-stopped
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
+    volumes:
+      - prefect:/root/.prefect
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    restart: unless-stopped
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow:/mlflow
+
+  # Le worker exécute les pipelines (flows Prefect) avec le code du dépôt.
+  worker:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      prefect-server:
+        condition: service_started
+    env_file: .env
+    environment:
+      POSTGRES_URL: postgresql+psycopg://${POSTGRES_USER:-baignade}:${POSTGRES_PASSWORD:-baignade}@db:5432/${POSTGRES_DB:-baignade}
+      PREFECT_API_URL: http://prefect-server:4200/api
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    command: python -m pipelines.flows serve
+
+volumes:
+  pgdata:
+  prefect:
+  mlflow:
