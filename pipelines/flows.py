@@ -108,7 +108,11 @@ def transform():
         ecrire_table(cfg, df, "silver", table)
 
     rattachement = gold.rattacher_stations(
-        sites_demo, st_meteo, st_hydro, cfg.distance_max_meteo_km, cfg.distance_max_hydro_km
+        sites_demo,
+        gold.stations_avec_pluie(st_meteo, meteo_jour),
+        st_hydro,
+        cfg.distance_max_meteo_km,
+        cfg.distance_max_hydro_km,
     )
     prel_demo = prel[prel["site_id"].isin(sites_demo["site_id"])]
     var_meteo, var_hydro = gold.variables_meteo(meteo_jour), gold.variables_hydro(hydro_jour)

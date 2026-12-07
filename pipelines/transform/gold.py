@@ -68,6 +68,19 @@ def plus_proche(
     return res
 
 
+def stations_avec_pluie(
+    stations: pd.DataFrame, meteo: pd.DataFrame, couverture_min: float = 0.8
+) -> pd.DataFrame:
+    """Garde les stations dont la pluie quotidienne est renseignée au moins 80 % des jours.
+
+    Une partie des postes Météo-France ne mesure que la température : les rattacher
+    laisserait les cumuls de pluie vides.
+    """
+    couverture = meteo.groupby("station_id")["pluie_mm"].apply(lambda s: s.notna().mean())
+    retenues = couverture[couverture >= couverture_min].index
+    return stations[stations["station_id"].isin(retenues)]
+
+
 def rattacher_stations(
     sites: pd.DataFrame,
     stations_meteo: pd.DataFrame,

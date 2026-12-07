@@ -105,3 +105,11 @@ def test_features_site_jour():
     j5 = df.set_index("date").loc["2025-06-05"]
     assert j5["pluie_72h"] == 9  # 4 + 3 + 2
     assert (df["taux_nc_saisons_prec"] == 0.5).all()
+
+
+def test_stations_avec_pluie():
+    stations = pd.DataFrame({"station_id": ["A", "B"]})
+    meteo = pd.DataFrame(
+        {"station_id": ["A"] * 5 + ["B"] * 5, "pluie_mm": [1, 0, 2, 0, 1] + [None] * 4 + [3]}
+    )
+    assert gold.stations_avec_pluie(stations, meteo)["station_id"].tolist() == ["A"]
