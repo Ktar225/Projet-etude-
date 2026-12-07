@@ -41,6 +41,8 @@ Solution Data & IA qui estime chaque jour le risque de contamination bactérienn
 
 Détail de la répartition : [docs/01_pilotage_gestion_projet.md](docs/01_pilotage_gestion_projet.md#4-organisation-de-léquipe).
 
+👉 **Qui fait quoi, étape par étape : [docs/feuille_de_route_equipe.md](docs/feuille_de_route_equipe.md)**
+
 ## Structure du dépôt (cible)
 
 ```
