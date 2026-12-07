@@ -22,7 +22,7 @@
 
 | ID | Catégorie | Risque | P | I | C | Mesure préventive | Plan de mitigation (si le risque survient) | Responsable | Statut |
 |---|---|---|---|---|---|---|---|---|---|
-| R1 | Technique / données | Le fichier « résultats d'analyses » ne contient pas les valeurs par prélèvement | 2 | 4 | 🟠 8 | Vérification dès la semaine 1 (action A1) | Scraping de baignades.sante.gouv.fr ; jeux de l'Agence européenne de l'environnement | [ ] | Ouvert |
+| R1 | Technique / données | Le fichier « résultats d'analyses » ne contient pas les valeurs par prélèvement | 1 | 4 | 🟢 4 | Vérification dès la semaine 1 (action A1) | Scraping de baignades.sante.gouv.fr ; jeux de l'Agence européenne de l'environnement | [ ] | ✅ Clos le 07/12/2026 : données par prélèvement confirmées (2020-2025) |
 | R2 | Technique / ML | Très peu de cas non conformes (classes déséquilibrées) → modèle peu performant | 4 | 3 | 🔴 12 | Choix de métriques adaptées (rappel, F2, AUC-PR) | Pondération des classes, sur-échantillonnage, ajustement du seuil | [ ] | Ouvert |
 | R3 | Technique / données | Prélèvements espacés (2-4 semaines) → peu d'observations par site | 4 | 2 | 🟠 8 | Reformuler la cible (estimation du jour même) ; modèle global multi-sites | Agrégation par type de site | [ ] | Ouvert |
 | R4 | Technique / données | Rattachement site ↔ station météo / hydrométrique approximatif | 3 | 2 | 🟠 6 | Règle de distance maximale, contrôle manuel d'un échantillon | Exclure les sites mal couverts | [ ] | Ouvert |

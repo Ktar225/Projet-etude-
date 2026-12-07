@@ -29,18 +29,23 @@
 
 ## 3. Dictionnaire de données (extrait)
 
-<!-- Compléter une fois les colonnes réelles de S1 vérifiées. -->
+<!-- Colonnes de S1 vérifiées sur les fichiers 2025 (07/12/2026). Fichiers en Latin-1, séparateur « ; », décimales « , ». -->
 
-| Table | Champ | Type | Description | Exemple | Source | Règle de qualité |
+| Table | Champ | Type | Description | Exemple | Colonne source (S1) | Règle de qualité |
 |---|---|---|---|---|---|---|
-| site_baignade | `site_id` | VARCHAR | Identifiant national du site | [ ] | S1 | Unique, non nul |
-| site_baignade | `nom_site` | VARCHAR | Nom du site | [ ] | S1 | Non nul |
-| site_baignade | `type_eau` | ENUM | Mer / eau douce | `mer` | S1 | Valeur dans la liste |
-| site_baignade | `latitude`, `longitude` | FLOAT | Coordonnées WGS84 | [ ] | S1 / S4 | Situées en France |
-| prelevement | `prelevement_id` | VARCHAR | Identifiant du prélèvement | [ ] | S1 | Unique |
-| prelevement | `date_prelevement` | DATE | Date du prélèvement | [ ] | S1 | Pendant la saison |
-| prelevement | `e_coli` | FLOAT | *E. coli* (UFC ou NPP / 100 mL) | [ ] | S1 | ≥ 0, gestion des « < seuil de détection » |
-| prelevement | `enterocoques` | FLOAT | Entérocoques (UFC ou NPP / 100 mL) | [ ] | S1 | ≥ 0 |
+| site_baignade | `site_id` | VARCHAR(17) | Code unique du site | `FR10175056D075001` | « Code unique d'identification du site de baignade » | Unique, non nul |
+| site_baignade | `nom_site` | VARCHAR | Nom du site | `PLAN D'EAU D'ANGLEFORT` | « Nom du site de baignade » (liste des sites) | Non nul |
+| site_baignade | `code_insee`, `commune` | VARCHAR | Commune | `01010` | « Code INSEE de la commune », « Nom de la commune » | Code INSEE valide |
+| site_baignade | `type_eau` | ENUM | Eau côtière / Eau de transition / Lac / Rivière | `Lac` | « Type d'eau » | Valeur dans la liste |
+| site_baignade | `longitude`, `latitude` | FLOAT | Coordonnées ETRS 89 (≈ WGS84) | `5,8119` | « Longitude / Latitude (ETRS 89) » | Situées en France, virgule → point |
+| site_baignade | `classement` | INT | Classement de la saison (code 1-4, libellés à confirmer) | `1` | « Classement » (caractéristiques) | 1 à 4 |
+| site_baignade | `url_profil` | VARCHAR | Lien vers le profil de baignade | `http://baignades.sante.gouv.fr/...` | « Lien URL vers le profil de baignade » | URL valide |
+| prelevement | `prelevement_id` | VARCHAR | Clé technique (site + date) | `FR10175056D075001_2025-07-11` | Calculée | Unique |
+| prelevement | `date_prelevement` | DATE | Date du prélèvement | `11/07/2025` | « Date du prélèvement » (JJ/MM/AAAA) | Pendant la saison (hors pré-saison) |
+| prelevement | `e_coli` | FLOAT | *E. coli* (UFC ou NPP / 100 mL) | `249` | « Résultat "Escherichia coli" » | ≥ 0 |
+| prelevement | `enterocoques` | FLOAT | Entérocoques intestinaux (/ 100 mL) | `46` | « Résultat "entérocoques intestinaux" » | ≥ 0 |
+| prelevement | `statut_ec`, `statut_ei` | ENUM | Valeur confirmée / Limite de détection / Valeur manquante | `Limite de détection` | « Statut du résultat EC / EI » (absent en 2020) | Exclure « Valeur manquante » |
+| prelevement | `statut_prelevement` | ENUM | Pré-saison / pollution à court terme / recontrôle / remplacement / manquant | `Prélèvement de pré-saison` | « Statut du prélèvement » | – |
 | prelevement | `non_conforme` | BOOL | **Cible ML** (calculée selon RM1) | `true` | Calculé | – |
 | meteo_jour | `station_id`, `date`, `pluie_mm`, `temp_max` | – | Mesures quotidiennes | [ ] | S2 | Pluie ≥ 0 |
 | hydro_jour | `station_hydro_id`, `date`, `debit_m3s` | – | Débit moyen quotidien | [ ] | S3 | ≥ 0 |
